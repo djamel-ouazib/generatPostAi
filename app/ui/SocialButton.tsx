@@ -12,12 +12,16 @@ import {
 
 type ButtonProps = {
     label: string
+    plateform: string
+    setPlatform: React.Dispatch<React.SetStateAction<string>>
 }
-export default function Button({ label }: ButtonProps) {
+export default function Button({ label, plateform, setPlatform }: ButtonProps) {
     return (
         <button
+            onClick={() => {
+                setPlatform(label)
+            }}
             className="border border-zinc-300 w-33.5 py-1 flex items-center gap-2 justify-center rounded-[5px] cursor-pointer text-zinc-600 focus:border-red-600"
-            type="submit"
         >
             {' '}
             {label}
