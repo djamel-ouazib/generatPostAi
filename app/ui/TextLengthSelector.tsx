@@ -12,16 +12,20 @@ export default function TextLengthSelector({
 }: ButtonProps) {
     return (
         <button
-            className="border border-zinc-300 w-33.5 py-1 flex items-center gap-2 justify-center rounded-[5px] cursor-pointer text-zinc-600 focus:border-red-600"
+            className="border border-zinc-300 text-sm w-33.5 py-1 hover:bg-[#F2F2F2] flex items-center gap-2 justify-center rounded-[5px] cursor-pointer text-[#171717] focus:border-red-600"
             onClick={() => {
                 setLength(label)
             }}
         >
             {' '}
             {label}
-            {label === 'court' ? <AlignLeft color="black" /> : null}
-            {label === 'moyen' ? <AlignCenter color="green" /> : null}
-            {label === 'long' ? <AlignJustify color="yellow" /> : null}
+            {label === 'court' ? <AlignLeft color="#171717" size={16} /> : null}
+            {label === 'moyen' ? (
+                <AlignCenter color="#171717" size={16} />
+            ) : null}
+            {label === 'long' ? (
+                <AlignJustify color="#171717" size={16} />
+            ) : null}
         </button>
     )
 }

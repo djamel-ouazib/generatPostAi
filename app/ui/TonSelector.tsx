@@ -11,14 +11,18 @@ export default function TonSelector({ label, tone, setTone }: ButtonProps) {
             onClick={() => {
                 setTone(label)
             }}
-            className="border border-zinc-300 w-33.5 py-1 flex items-center gap-2 justify-center rounded-[5px] cursor-pointer text-zinc-600 focus:border-red-600"
+            className="border text-sm hover:bg-[#F2F2F2] border-zinc-300 w-33.5 py-1 flex items-center gap-2 justify-center rounded-[5px] cursor-pointer text-[#171717] focus:border-red-600"
         >
             {' '}
             {label}
-            {label === 'pro' ? <Briefcase color="black" /> : null}
-            {label === 'fun' ? <Smile color="green" /> : null}
-            {label === 'Inspirant' ? <Sparkles color="yellow" /> : null}
-            {label === 'educatif' ? <BookOpen color="#1877F2" /> : null}
+            {label === 'pro' ? <Briefcase color="#171717" size={16} /> : null}
+            {label === 'fun' ? <Smile color="#171717" size={16} /> : null}
+            {label === 'Inspirant' ? (
+                <Sparkles color="#171717" size={16} />
+            ) : null}
+            {label === 'educatif' ? (
+                <BookOpen color="#171717" size={16} />
+            ) : null}
         </button>
     )
 }

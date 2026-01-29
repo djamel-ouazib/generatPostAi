@@ -26,18 +26,19 @@ export default function Home() {
             setResult(post)
         })
     }
+    const [isActived, setIsActived] = useState<boolean>(false)
     console.log('topic,plateform ,tone,length,:', topic, platform, tone, length)
     return (
-        <main className="h-screen w-3xl  m-auto flex flex-col py-2 px-1">
-            <h1 className="text-4xl text-center py-2 mb-3 text-gray-700">
+        <main className="h-screen w-3xl bg-[#FFFFFF] m-auto flex flex-col py-2 px-1">
+            <h1 className="text-4xl text-center py-2 mb-3 text-[#171717] mt-2">
                 AI Social Post Generator
             </h1>
-            <p className="text-zinc-500 text leading-5 tracking-wide">
+            <p className="text-[#666666]  text leading-5 tracking-wide mt-6 text-heading-32">
                 Générer automatiquement des posts pour réseaux sociaux
                 (LinkedIn, X, Instagram – texte) à l’aide d’une IA gratuite,
                 avec une stack moderne.
             </p>
-            <section className="mt-16 flex flex-col gap-3.5 py-3">
+            <section className="mt-16 flex flex-col gap-3.5 py-3 mt-2">
                 <div className="flex items-center">
                     <h2 className="text-zinc-700">Plateforme</h2>
                     <div className="flex gap-2 w-full justify-center">
@@ -45,21 +46,29 @@ export default function Home() {
                             label={'Instagram'}
                             plateform={platform}
                             setPlatform={setPlatform}
+                            isActived={isActived}
+                            setIsActived={setIsActived}
                         />
                         <SocialButton
                             label={'Twitter'}
                             plateform={platform}
                             setPlatform={setPlatform}
+                            isActived={isActived}
+                            setIsActived={setIsActived}
                         />
                         <SocialButton
                             label={'Linkedin'}
                             plateform={platform}
                             setPlatform={setPlatform}
+                            isActived={isActived}
+                            setIsActived={setIsActived}
                         />
                         <SocialButton
                             label={'Facebook'}
                             plateform={platform}
                             setPlatform={setPlatform}
+                            isActived={isActived}
+                            setIsActived={setIsActived}
                         />
                     </div>
                 </div>
@@ -113,7 +122,7 @@ export default function Home() {
                 </div>
                 <div>
                     <button
-                        className="bg-blue-500 text-white py-0.5  px-4 rounded-[5px] shadow-lg text-sm cursor-pointer"
+                        className="bg-[#171717]  text-white py-2  px-6 rounded-[5px] shadow-lg text-sm cursor-pointer hover:bg-[#000000E8] font-bold"
                         onClick={handleGenerate}
                     >
                         {isPending ? 'Géneration...' : 'générer le post'}
@@ -121,15 +130,13 @@ export default function Home() {
                 </div>
                 {result && (
                     <div className="border border-zinc-100 shadow-xl px-5 py-1 rounded-xl">
-                        <div className="flex gap-1.5 items-center justify-end mb-3">
+                        <div className="flex gap-1.5 cursor-pointer items-center justify-end mb-3">
                             <p className="text-zinc-600">copier le post</p>
-                            <Copy
-                                size={14}
-                                color="gray"
-                                className="cursor-pointer"
-                            />
+                            <span className="p-4 ">
+                                <Copy size={14} color="#171717" />
+                            </span>
                         </div>
-                        <p className="py-3"> {result}</p>
+                        <p className="py-3 text-[#666666]"> {result}</p>
                     </div>
                 )}
             </section>
