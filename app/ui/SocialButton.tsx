@@ -33,7 +33,7 @@ export default function Button({
                 setIsActived(true)
             }}
             style={style}
-            className={`border text-sm border-zinc-300 w-33.5 py-1  flex items-center gap-2 justify-center rounded-[5px] cursor-pointer text-[#171717] active:border-[#A8A8A8] ${isActived ? 'bg-[#E6E6E6]' : null} active:scale-97 transition-transform`}
+            className={`border text-sm hover:bg-[#F2F2F2] border-zinc-300 w-33.5 py-1  flex items-center gap-2 justify-center rounded-[5px] cursor-pointer text-[#171717] active:border-[#A8A8A8]  active:scale-97 transition-transform`}
         >
             {' '}
             {label}

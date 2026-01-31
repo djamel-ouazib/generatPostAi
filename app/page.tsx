@@ -12,8 +12,9 @@ export default function Home() {
     const [platform, setPlatform] = useState('linkedin')
     const [tone, setTone] = useState('pro')
     const [length, setLength] = useState('court')
-    const [result, setResult] = useState('')
+    const [result, setResult] = useState<string>('')
     const [isPending, startTransition] = useTransition()
+    const [copied, setCopied] = useState<boolean>(false)
 
     const handleGenerate = () => {
         startTransition(async () => {
@@ -26,6 +27,20 @@ export default function Home() {
             setResult(post)
         })
     }
+    const handleCopy = async () => {
+        await navigator.clipboard.writeText(result)
+
+        startTransition(() => {
+            setCopied(true)
+        })
+
+        setTimeout(() => {
+            startTransition(() => {
+                setCopied(false)
+            })
+        }, 3000)
+    }
+
     const [isActived, setIsActived] = useState<boolean>(false)
     console.log('topic,plateform ,tone,length,:', topic, platform, tone, length)
     return (
@@ -38,7 +53,10 @@ export default function Home() {
                 (LinkedIn, X, Instagram – texte) à l’aide d’une IA gratuite,
                 avec une stack moderne.
             </p>
-            <section className="mt-16 flex flex-col gap-3.5 py-3 mt-2">
+            <section className="mt-16 flex flex-col gap-3.5 py-3">
+                {platform}
+                {'  '}
+                {tone} {length}
                 <div className="flex items-center">
                     <h2 className="text-zinc-700">Plateforme</h2>
                     <div className="flex gap-2 w-full justify-center">
@@ -130,12 +148,17 @@ export default function Home() {
                 </div>
                 {result && (
                     <div className="border border-zinc-100 shadow-xl px-5 py-1 rounded-xl">
-                        <div className="flex gap-1.5 cursor-pointer items-center justify-end mb-3">
-                            <p className="text-zinc-600">copier le post</p>
+                        <button
+                            onClick={handleCopy}
+                            className="relative px-2 left-[80%] flex gap-1.5 cursor-pointer items-center justify-end mb-3"
+                        >
+                            <p className="text-zinc-600">
+                                {copied ? 'post copié' : 'copier le post'}
+                            </p>
                             <span className="p-4 ">
                                 <Copy size={14} color="#171717" />
                             </span>
-                        </div>
+                        </button>
                         <p className="py-3 text-[#666666]"> {result}</p>
                     </div>
                 )}
